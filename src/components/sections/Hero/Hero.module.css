@@ -1,0 +1,33 @@
+.hero__container {
+	display: grid;
+	align-items: center;
+	grid-template-columns: 1fr minmax(auto, 37%);
+	gap: var(--s-6);
+	min-height: calc(100vh - var(--header-h) - 1px);
+}
+.hero__title {
+	font-size: var(--t-hero);
+	text-transform: uppercase;
+	line-height: 0.9;
+	letter-spacing: -0.025em;
+	font-stretch: 92%;
+	margin-bottom: 32px;
+}
+.hero__title span {
+	display: block;
+	padding-left: 1.3em;
+	white-space: nowrap;
+}
+.hero__descWrapper {
+	padding-top: var(--s-6);
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--s-6);
+	border-top: 1px solid var(--line);
+}
+.hero__desc {
+	max-width: 528px;
+	color: var(--text-soft);
+	font-size: var(--t-lead);
+}

@@ -5,7 +5,7 @@
 	--orange-deep: #e5460c;
 
 	--font: 'Archivo', sans-serif;
-	--t-hero: clamp(96px, 7.4vw, 150px);
+	--t-hero: min(clamp(96px, 7.4vw, 150px), 6.11vw);
 	--t-h2: 56px;
 	--t-h3: 26px;
 	--t-lead: 20px;
@@ -78,29 +78,3 @@
 	--success: #1f7a4a;
 	color-scheme: light;
 } */
-
-* {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-}
-ul,
-ol {
-	list-style: none;
-}
-a {
-	text-decoration: none;
-	color: inherit;
-}
-svg {
-	display: block;
-}
-
-html {
-	scroll-behavior: smooth;
-}
-
-body {
-	background-color: var(--bg);
-	color: var(--text);
-}

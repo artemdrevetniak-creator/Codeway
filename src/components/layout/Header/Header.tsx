@@ -1,7 +1,13 @@
 import { SunIcon } from 'lucide-react';
+import style from './Header.module.css';
+import { Container } from '../Container/Container';
 
 const NavLink = ({ href, label }: { href: string; label: string }) => {
-	return <a href={href}>{label}</a>;
+	return (
+		<a href={href} className={style.header__navLink}>
+			{label}
+		</a>
+	);
 };
 
 const NAV = [
@@ -15,22 +21,24 @@ const NAV = [
 
 export const Header = () => {
 	return (
-		<header>
-			<div>
-				<a href='#'>
+		<header className={style.header}>
+			<Container className={style.header__container}>
+				<a href='#' className={style.header__logo}>
 					<span aria-hidden='true' />
 					Codeway
 				</a>
-				<nav>
+				<nav className={style.header__nav}>
 					{NAV.map(link => (
 						<NavLink key={link.href} {...link} />
 					))}
 				</nav>
-				<button>
-					<SunIcon />
-				</button>
-				<button>Book a consultation</button>
-			</div>
+				<div className={style.header__btnWrapper}>
+					<button className={style.header__themeToggle}>
+						<SunIcon />
+					</button>
+					<button className={style.header__cta}>Book a consultation</button>
+				</div>
+			</Container>
 		</header>
 	);
 };

@@ -1,0 +1,74 @@
+.orbit {
+	--radius: 41%;
+	--turn: 80s;
+	width: min(500px, 34.7vw, 82svh);
+	aspect-ratio: 1;
+	position: relative;
+	overflow: clip;
+	margin: 0 auto;
+}
+
+.orbit__ring {
+	position: absolute;
+	inset: 9%;
+	border-radius: 50%;
+	border: 2px dashed var(--line);
+}
+
+.orbit__wheel {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	animation: turn var(--turn) linear infinite;
+}
+.orbit__chip {
+	position: absolute;
+	left: calc(50% + var(--radius) * sin(var(--angle)));
+	top: calc(50% - var(--radius) * cos(var(--angle)));
+	translate: -50% -50%;
+	width: 15%;
+	aspect-ratio: 1/1;
+	background-color: var(--field);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	animation: turn var(--turn) linear infinite reverse;
+	box-shadow: 0 0 0 6px var(--bg);
+}
+
+.orbit__center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+	background-color: var(--surface);
+	text-align: center;
+	max-width: 250px;
+	width: 100%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.orbit__center strong {
+	font-size: 4.5rem;
+	font-weight: 600;
+	font-stretch: var(--display-width);
+	letter-spacing: -0.03em;
+	line-height: 0.9;
+}
+.orbit__center span {
+	font-size: var(--t-small);
+	color: var(--text-soft);
+	text-wrap: balance;
+	line-height: 1.37;
+}
+
+@keyframes turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
